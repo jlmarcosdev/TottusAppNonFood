@@ -367,6 +367,17 @@
       background: #f5f7fa;
     }
 
+    .inventory-image {
+      display: block;
+      width: 66px;
+      height: 66px;
+      object-fit: contain;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #f5f7fa;
+      cursor: pointer;
+    }
+
     .product-detail-placeholder {
       display: grid;
       min-height: 240px;
@@ -423,27 +434,246 @@
 
     @media (max-width: 720px) {
       .container {
-        padding: 10px;
+        padding: 8px;
       }
 
       .grid {
         grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
       }
 
       .filters {
         grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+
+      .filters > div:nth-child(3) {
+        grid-column: 1 / -1;
       }
 
       .topbar {
         align-items: flex-start;
+        padding: 14px;
+      }
+
+      .topbar .actions {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        width: 100%;
+      }
+
+      .topbar .actions button {
+        min-height: 44px;
+        padding: 9px;
       }
 
       .card {
-        padding: 14px;
+        padding: 12px;
+        border-radius: 10px;
+      }
+
+      .stat {
+        padding: 10px;
+      }
+
+      .stat strong {
+        font-size: 21px;
+      }
+
+      .filters + .row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+
+      .filters + .row > label,
+      .filters + .row > span,
+      .filters + .row > button {
+        grid-column: 1 / -1;
+      }
+
+      .filters + .row > button {
+        min-height: 44px;
+      }
+
+      .table-wrap {
+        overflow: visible;
+        padding: 8px;
+      }
+
+      .table-wrap table {
+        display: block;
+        min-width: 0;
+      }
+
+      .table-wrap thead {
+        display: none;
+      }
+
+      .table-wrap tbody {
+        display: grid;
+        gap: 10px;
+      }
+
+      .table-wrap tbody tr.product-row {
+        display: grid;
+        grid-template-columns: 88px repeat(3, minmax(0, 1fr));
+        gap: 7px;
+        padding: 10px 6px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: white;
+        box-shadow: 0 2px 6px #15223b0b;
+      }
+
+      .table-wrap tbody tr.product-row.selected {
+        background: #dceaff !important;
+      }
+
+      .table-wrap tbody tr.product-row > td {
+        min-width: 0;
+        padding: 2px;
+        border: 0;
+        font-size: 12px;
+        overflow-wrap: anywhere;
+      }
+
+      .table-wrap tbody tr.product-row > td:first-child {
+        display: none;
+      }
+
+      .table-wrap tbody tr.product-row > td::before {
+        content: attr(data-label);
+        display: block;
+        margin-bottom: 3px;
+        color: var(--muted);
+        font-size: 9px;
+        font-weight: 700;
+        text-transform: uppercase;
+      }
+
+      .table-wrap tbody tr.product-row > td:nth-child(2) {
+        grid-column: 2;
+        grid-row: 2;
+      }
+
+      .table-wrap tbody tr.product-row > td:nth-child(3) {
+        grid-column: 3;
+        grid-row: 2;
+      }
+
+      .table-wrap tbody tr.product-row > td:nth-child(4) {
+        grid-column: 2 / 5;
+        grid-row: 1;
+        align-self: center;
+      }
+
+      .table-wrap tbody tr.product-row > td:nth-child(4) .product-name {
+        display: -webkit-box;
+        overflow: hidden;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+        font-size: 14px;
+        line-height: 1.25;
+      }
+
+      .table-wrap tbody tr.product-row > td:nth-child(5) {
+        grid-column: 4;
+        grid-row: 2;
+      }
+
+      .table-wrap tbody tr.product-row > td:nth-child(6) {
+        grid-column: 1;
+        grid-row: 1 / 6;
+        align-self: center;
+      }
+
+      .inventory-image {
+        width: 82px;
+        height: 82px;
+      }
+
+      .table-wrap tbody tr.product-row > td:nth-child(6)::before {
+        content: none;
+      }
+
+      .table-wrap tbody tr.product-row > td:nth-child(7) {
+        grid-column: 2;
+        grid-row: 3;
+      }
+
+      .table-wrap tbody tr.product-row > td:nth-child(8) {
+        grid-column: 3;
+        grid-row: 3;
+      }
+
+      .table-wrap tbody tr.product-row > td:nth-child(9) {
+        grid-column: 4;
+        grid-row: 3;
+      }
+
+      .table-wrap tbody tr.product-row > td:nth-child(10) {
+        grid-column: 2;
+        grid-row: 4;
+      }
+
+      .table-wrap tbody tr.product-row > td:nth-child(11) {
+        grid-column: 3 / 5;
+        grid-row: 4;
+      }
+
+      .table-wrap tbody tr.product-row > td:nth-child(12) {
+        grid-column: 2 / 5;
+        grid-row: 5;
+      }
+
+      .table-wrap tbody tr.product-row > td:nth-child(12) button {
+        width: 100%;
+        min-height: 44px;
+        font-size: 14px;
+        font-weight: 700;
+      }
+
+      .table-wrap tbody tr:not(.product-row) {
+        display: block;
+      }
+
+      .table-wrap tbody tr:not(.product-row) td {
+        display: block;
+        text-align: center;
+      }
+
+      .table-wrap > .row {
+        display: flex;
+        justify-content: space-between;
+      }
+
+      .table-wrap > .row .actions {
+        width: 100%;
+      }
+
+      .table-wrap > .row button,
+      .actions button {
+        min-height: 44px;
+      }
+
+      .modal-bg {
+        padding: 8px;
+      }
+
+      .modal {
+        padding: 16px;
+        max-height: 96vh;
       }
 
       .product-detail-layout {
         grid-template-columns: 1fr;
+      }
+
+      .product-detail-image,
+      .product-detail-placeholder {
+        min-height: 200px;
+        max-height: 300px;
       }
     }
   </style>
@@ -600,41 +830,35 @@
                 :class="{selected:selectedItemId===item.id,occupied:isClaimActive(item)&&!isMine(item),mine:isMine(item)}"
                 @click="openDetail(item)">
                 <td>{{ (currentPage - 1) * pageSize + rowIndex + 1 }}</td>
-                <td>{{item.products?.barcode}}</td>
-                <td>{{item.products?.sku||'—'}}</td>
-                <td>
+                <td data-label="Código">{{item.products?.barcode}}</td>
+                <td data-label="SKU">{{item.products?.sku||'—'}}</td>
+                <td data-label="Producto">
                   <span class="product-name" title="Ver detalle del producto"
                     @click.stop="openDetail(item)">{{item.products?.name}}</span>
                   <div v-if="selectedItemId===item.id" class="muted">
                     Producto seleccionado
                   </div>
                 </td>
-                <td>{{item.products?.brand||'—'}}</td>
-                <td>
+                <td data-label="Marca">{{item.products?.brand||'—'}}</td>
+                <td class="image-cell" data-label="Imagen">
                   <img v-if="item.products?.sku && !imageErrors['table-' + item.products.sku]"
                     :key="'table-' + item.products.sku"
                     :src="tottusImage(item.products.sku)" :alt="item.products?.name||'Imagen del producto'"
-                    loading="lazy" class="product-detail-image" style="
-                        width: 66px;
-                        min-height: 0;
-                        height: 66px;
-                        max-height: none;
-                        cursor: pointer;
-                      " @error="handleTottusImageError($event,item.products?.sku,'table')"
+                    loading="lazy" class="inventory-image" @error="handleTottusImageError($event,item.products?.sku,'table')"
                     @click.stop="openDetail(item)" /><span v-else class="muted">{{item.products?.sku?'Imagen no disponible':'Sin SKU'}}</span>
                 </td>
-                <td>{{item.products?.previous_stock??'—'}}</td>
-                <td>{{item.products?.current_stock??'—'}}</td>
-                <td>{{item.found_quantity??'—'}}</td>
-                <td>
+                <td data-label="Stock anterior">{{item.products?.previous_stock??'—'}}</td>
+                <td data-label="Stock actual">{{item.products?.current_stock??'—'}}</td>
+                <td data-label="Stock en piso">{{item.found_quantity??'—'}}</td>
+                <td data-label="Estado">
                   <span class="badge" :class="statusClass(item.status)">{{statusName(item.status)}}</span>
                 </td>
-                <td>
+                <td data-label="Auditor">
                   <span v-if="isClaimActive(item)">{{personName(item.claimed_by_personnel_id)}}
                     <small class="muted">(revisando)</small></span><span
                     v-else>{{item.reviewed_by_personnel_id?personName(item.reviewed_by_personnel_id):'Disponible'}}</span>
                 </td>
-                <td>
+                <td data-label="Acción">
                   <button class="btn-detail" @click.stop="openDetail(item)">
                     Ver producto
                   </button>
@@ -714,12 +938,12 @@
             <div class="actions" style="margin-top: 12px">
               <button class="btn-google" @click="openGoogle(detailItem)">
                 Buscar en Google
-              </button>
-              <button class="btn-tottus" @click="openTottusApp(detailItem)">
-                Ver en Tottus App
-              </button>
+              </button>            
               <button class="btn-tottus" @click="openTottus(detailItem)">
                 Ver precio en Tottus Web
+              </button>
+              <button class="btn-tottus" @click="openTottusApp(detailItem)">
+                Buscar por SKU
               </button>
             </div>
           </div>
@@ -1706,7 +1930,7 @@
         },
         openTottusApp(i) {
           window.open(
-            "https://tottus.falabella.com.pe/tottus-pe/product/" +
+            "https://www.google.com/search?q=" +
             encodeURIComponent(i.products?.sku || ""),
             "_blank",
             "noopener",
